@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuel Tank Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #050505;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      width: 90%;
+      max-width: 420px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    h1 { margin-bottom: 8px; font-size: 28px; }
+    .sub { color: #aaa; margin-bottom: 24px; font-size: 14px; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 16px;
+      font-size: 24px;
+      border-radius: 14px;
+      border: 1px solid #555;
+      background: #222;
+      color: white;
+      text-align: center;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      background: #d4af37;
+      color: #111;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 26px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #1b1b1b;
+      min-height: 80px;
+    }
+    .liters { font-size: 32px; font-weight: bold; color: #d4af37; }
+    .percent { margin-top: 8px; font-size: 18px; color: #ddd; }
+    .note { margin-top: 18px; color: #888; font-size: 13px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Fuel Tank Calculator</h1>
+    <div class="sub">Horizontal tank · Radius 1.25 m · Length 5 m</div>
+
+    <input type="number" id="height" placeholder="Enter height in cm" min="0" max="250" />
+    <button onclick="calculateFuel()">Calculate</button>
+
+    <div class="result" id="result">
+      <div class="liters">— Liters</div>
+      <div class="percent">Enter fuel height from 0 to 250 cm</div>
+    </div>
+
+    <div class="note">Maximum tank capacity: approximately 24,544 liters.</div>
+  </div>
+
+  <script>
+    function calculateFuel() {
+      var heightCm = Number(document.getElementById("height").value);
+      var result = document.getElementById("result");
+
+      if (isNaN(heightCm) || heightCm < 0 || heightCm > 250) {
+        result.innerHTML =
+          '<div class="liters">Error</div>' +
+          '<div class="percent">Enter a height between 0 and 250 cm</div>';
+        return;
+      }
+
+      var h = heightCm / 100;
+      var r = 1.25;
+      var L = 5;
+
+      var V = L * (
+        r * r * Math.acos((r - h) / r) -
+        (r - h) * Math.sqrt((2 * r * h) - (h * h))
+      );
+
+      var liters = V * 1000;
+      var capacity = Math.PI * r * r * L * 1000;
+      var percent = (liters / capacity) * 100;
+
+      result.innerHTML =
+        '<div class="liters">' + liters.toFixed(0) + ' Liters</div>' +
+        '<div class="percent">' + percent.toFixed(1) + '% full</div>';
+    }
+  </script>
+</body>
+</html>
